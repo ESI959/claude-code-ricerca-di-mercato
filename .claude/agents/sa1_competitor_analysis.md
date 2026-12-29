@@ -17,6 +17,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 - **WebSearch** — ads attive, messaggi chiave, posizionamento
 - **SimilarWeb MCP** (`mcp__claude_ai_Similarweb__*`) — traffico, canali acquisizione, spend stimato
 - **Google Ads MCP** (`mcp__google-ads__search`) — keyword competitor, volumi, CPC stimati
+- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — keyword organiche e a pagamento dei competitor, volumi, CPC, intento. Fonte aggiuntiva: se manca, dichiaralo come lacuna e prosegui
 - **Meta Ad Library** (via `19_ad_spy` static + `52_ad_spy_video` video) — creative, copy e script ads attivi competitor
 - **Google Ads Transparency Center** (via `62_google_ads_spy`) — creative e copy delle ads Search/YouTube/Shopping/Display dei competitor. **Obbligatorio insieme a Meta**: Meta mostra cosa spingono in interruzione, Google cosa presidiano in intento.
 
@@ -26,6 +27,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 - **`62_google_ads_spy`** → `/pm-google-spy` — ad spy sul **Google Ads Transparency Center** (Search/YouTube/Shopping/Maps/Play). Apify REST diretto (actor `scrapesage/google-ads-transparency-scraper`, ~$0.002/ad), ingresso **dal dominio** (`domains`) non dal nome brand. KPI reale = `shownForDays` → stessi tier di `19_ad_spy` (PROVEN/HOT/ACTIVE/RETIRED), più `platform_mix` per competitor. ⚠️ Il copy delle text ads arriva come **immagine renderizzata** (`simgad`): va letto con la vision e trascritto verbatim, mai ricostruito. Chiude con la sezione **META vs GOOGLE** (convergenza / divergenza / buco). Output: `03_Ad_Spy/google/gads-*.html` + `.json` + merge in `output/dashboard/competitor-ads/data.json` con `source:"google"`. Prereq: Apify key.
 - **`20_ugc_scraper`** → `/pm-ugc-analysis` — 25 transcript TikTok virali, vetting LLM (scarta <7). Costo ~$0.056/run. Prereq: Apify key.
 - **`47_competitor_review_mining`** → `/pm-review-gap` — gap di mercato dal delta tra recensioni competitor positive e negative (Amazon/Trustpilot/G2/App Store). Apify REST diretto, campione bilanciato ≥30 review tutte le stelle, GAP MAP (esecuzione/scoperto/trade-off polarizzante). Output: `intermediate/competitor_review_gap.md` → alimenta `33_insight_synthesis` e `48`. Prereq: Apify key.
+- **`64_keyword_research`** → `/pm-keyword competitor` — keyword per cui i competitor si posizionano, separate fra brand e non-brand. **Affianca `62`, non lo sostituisce**: `62` mostra il testo degli annunci, `64` la domanda che intercettano. Output: `intermediate/keyword_competitor.md`. Prereq: connettore Ubersuggest.
 
 ---
 
@@ -49,6 +51,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 - Angoli creativi **per canale** — Meta (`19_ad_spy` static + `52_ad_spy_video` script/hook/beat sheet) e Google (`62_google_ads_spy`: headline Search, video YouTube, Shopping) + awareness level presidiati su ciascuno
 - Ad longevity: ads 🏆 PROVEN / 🔥 HOT su **entrambi i canali** (= cosa funziona davvero per loro)
 - Split Meta vs Google: n. ads attive, formato prevalente, offerta esposta. Un competitor assente da un canale è un dato, non un errore.
+- Keyword presidiate (`64_keyword_research`): organiche e a pagamento, brand / non-brand, con volume, intento e CPC stimati
 - CTA e offerte ricorrenti
 - Punti di forza percepiti + vulnerabilità
 ```
@@ -103,6 +106,7 @@ Matrice angoli/awareness × competitor, **compilata su entrambi i canali**. In o
 | `03_Ad_Spy/google/` | Dataset + creativi Google Transparency (da `62`) | Sempre |
 | `03_Ad_Spy/_scratch/format-*.json` | Format shell ricreabili — **bloccante** per `24_static_ads` | Se Meta girato |
 | `intermediate/competitor_review_gap.md` | GAP MAP recensioni (da `47`) | Se `47` richiesto |
+| `intermediate/keyword_competitor.md` | Keyword organiche e a pagamento dei competitor (da `64`) | Se Ubersuggest disponibile, altrimenti lacuna dichiarata |
 | `competitor-data.json` | Output macchina per dashboard e artifact (schema sotto) | Sempre |
 | `03_Ad_Spy/dashboard.html` + `dashboard-embedded.html` | Griglia sfogliabile degli annunci con **anteprime incorporate** e lightbox; la versione `-embedded` è quella da pubblicare | Sempre |
 
@@ -111,7 +115,7 @@ La conclusione strategica è la sezione che chi lavora su strategia e concept le
 ### Separazione per canale — obbligatoria
 Il deliverable **non mescola i due canali**. Tre blocchi distinti, in quest'ordine:
 1. **Meta** — cosa spingono in interruzione: formati, hook, awareness stage, longevità, offerte, angoli.
-2. **Google** — cosa presidiano in intento: keyword implicite dai testi trascritti, tipo annuncio, longevità, copertura geo.
+2. **Google** — cosa presidiano in intento: keyword implicite dai testi trascritti, tipo annuncio, longevità, copertura geo. Le keyword rilevate da `64` stanno in una tabella a parte, etichettate come stime.
 3. **Cross-canale** — messaging matrix taggata `M` / `G` / `MG` + sezione **META vs GOOGLE**: chi è presente dove, chi presidia un canale solo, e cosa significa strategicamente.
 
 Un canale non raccolto **si dichiara come gap con il motivo**, non si omette in silenzio. Zero ads è un dato (non compra quel canale), non un errore di raccolta: va detto esplicitamente quale dei due è.
@@ -190,6 +194,7 @@ Più una **ricerca testuale** che batte su titolo, testo, CTA, piattaforma, inse
 - [ ] Entrambi i canali coperti, o il mancante dichiarato con motivo esplicito
 - [ ] Ogni competitor in tabella ha tier + threat 1-5 **motivato**
 - [ ] Messaging matrix taggata M/G/MG e sezione META vs GOOGLE chiusa
+- [ ] Keyword dei competitor raccolte con `64` e confrontate con `62`, o lacuna dichiarata
 - [ ] 2-3 white space, ognuno con la prova di *perché* è libero (non "sembra libero")
 - [ ] 1-2 angoli saturi, con chi li presidia e da quanti giorni
 - [ ] Differenziatore raccomandato in **una** frase

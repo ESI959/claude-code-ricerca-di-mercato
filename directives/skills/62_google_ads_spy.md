@@ -74,7 +74,7 @@ Parametri che contano:
 Per ad: `creativeId`, `advertiserId`, `advertiserName`, `domain`, `format` (TEXT/IMAGE/VIDEO), `firstShown`, `lastShown`, **`shownForDays`**, `previewType`, `imageUrl`, `previewUrl`, `width`/`height`, `adUrl` (link diretto al creative sul Transparency Center), `region`.
 
 ✅ Disponibile: creative, longevità, finestra temporale, formato, piattaforma, regioni, varianti (con `includeDetails`).
-❌ **NON** disponibile: impression, spend, CTR, conversioni, keyword d'asta. Come su Meta, il segnale forte è **la longevità**: nessuno paga per mesi un'ad che non converte.
+❌ **NON** disponibile: impression, spend, CTR, conversioni, keyword d'asta (una stima delle keyword a pagamento arriva da `64_keyword_research`). Come su Meta, il segnale forte è **la longevità**: nessuno paga per mesi un'ad che non converte.
 
 ⚠️ **Le text ads sono immagini renderizzate.** Il copy di una Search ad non arriva come stringa: arriva come PNG su `tpc.googlesyndication.com/archive/simgad/…`. Per avere headline e description **leggi le immagini con la vision del modello** (batch da 8-10 per volta) e trascrivi verbatim in `headline` / `description`. Non inventare mai il copy: se l'immagine non è leggibile, lascia `null` e segnalo.
 

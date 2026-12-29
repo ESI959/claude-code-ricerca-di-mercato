@@ -11,7 +11,7 @@ Argomenti: $ARGUMENTS
 
 ## Cosa fare
 1. Leggi e segui `directives/skills/48_segment_pain_prioritization.md`.
-2. Input: `intermediate/insight.md` (anche parziale) + `01_VOC_Research/` + `intermediate/competitor_review_gap.md` (da `47`) + `intermediate/sa3_financial_framework.md` (se c'è) + `context/brand/`.
+2. Input: `intermediate/insight.md` (anche parziale) + `01_VOC_Research/` + `intermediate/competitor_review_gap.md` (da `47`) + `intermediate/keyword_gap.md` (da `64`, se c'è) + `intermediate/sa3_financial_framework.md` (se c'è) + `context/brand/`.
 3. Step 1-2: inventario pain (verbatim + fonte) → **Pain Matrix** frequency × frustration, confrontata con cosa risolvono le alternative (verdetto white space / sweet spot / table stakes).
 4. Step 3: **Matrice Attributi × Pain** (demo, professione, tipo azienda, interessi, salute… × pain) per individuare il contesto.
 5. Step 4: definisci i segmenti come **contesto + trigger** (non demografica).

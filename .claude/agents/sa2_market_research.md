@@ -18,6 +18,7 @@ Il JTBD non è un bullet: è la **spina dorsale** dell'output. Fase 1 cattura i 
 ## Tool da usare
 - **WebSearch** — dimensione mercato, trend, comportamenti audience
 - **Lenny's Data MCP** (`mcp__claude_ai_Lenny_s_Data_MCP__*`) — benchmark settore, framework growth, case study
+- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — volumi, keyword correlate, intento, CPC, stagionalità. Fonte aggiuntiva: se manca, dichiaralo come lacuna e prosegui
 - **`09_marketing_psychology`** — sempre attiva: leve comportamentali per profilare l'audience
 
 ## Skill native da attivare
@@ -25,6 +26,7 @@ Il JTBD non è un bullet: è la **spina dorsale** dell'output. Fase 1 cattura i 
 - **`18_voc_research`** → comando `/pm-dati-qualitativi` — VOC research, materia prima del JTBD. Output: `01_VOC_Research/voc-[product].html` con la sezione JOBS TO BE DONE già strutturata (job funzionale/emotivo/sociale, struggling moment, failed prior solutions, switch trigger + tagging 4 forze). **Fase 3 opzionale — Foundation Pack**: dopo il VOC (o standalone su un VOC esistente, "costruisci il foundation pack"), deriva senza nuova ricerca la base d'offerta — Customer Avatar Sheet + Offer Brief (big idea/meccanismo/headline/obiezioni/belief chain) + 6 Purchase Beliefs. Output `01_VOC_Research/foundation-pack-[product].html`. È uno starter d'offerta che **prefigura e alimenta la strategia di marca**, non la sostituisce (il full Brand Strategy resta `32` con 🚦GATE 2).
 
 - **`63_persona_stack`** → comando `/pm-personas` — dal VOC alle **buyer persona psicografiche** (3-5), non demografiche. Due passate indipendenti (evidenza dai verbatim vs ragionamento da JTBD/ad spy) messe a confronto; gate delle 4 domande (cosa crede / cosa ha provato / cosa teme e desidera / con quali parole ne parla); deep dive a 10 punti per persona (overview Halbert, verbatim, **Cinque F**, emozione+trigger moment, awareness+sophistication, buying journey, mappa bias, objection stack, soluzioni già provate, copy phrases pronte) con **confidence check** per sezione; content diet (cosa guarda già su TikTok/YouTube → estetica per la produzione creativa); **tabella di allocazione %** del budget creativo per persona. Output: `01_VOC_Research/personas-*.html` + `intermediate/persona_stack.md`. Gira **dopo** `18`, prima o insieme a `48`.
+- **`64_keyword_research`** → `/pm-keyword mercato` — quantifica la domanda di ricerca a partire dalle parole del VOC. Gira **dopo `18`**. Output: `intermediate/keyword_demand.md`. Il volume non modifica i punteggi frequenza × frustrazione, e una keyword non è un verbatim. Prereq: connettore Ubersuggest.
 
 > **Persona ≠ segmento.** `48_segment_pain_prioritization` decide **chi targettizzare** (contesto + trigger). `63` decide **a chi parla ogni creative e con quanto budget** (psicografia). Le due si alimentano: le persona diventano attributi nella matrice attributi×pain di `48`.
 
@@ -100,6 +102,7 @@ Switch avviene quando (PUSH + PULL) > (ANXIETY + HABIT).
 ### Mercato
 - Dimensione (TAM/SAM/SOM se stimabile) e CAGR
 - Trend principali (ultimi 12 mesi) + stagionalità
+- Domanda di ricerca (da `64_keyword_research`): gruppi di keyword con volume, intento, CPC e stagionalità
 
 ### Target Audience
 - Demographics (età, genere, geo, reddito)
@@ -127,6 +130,7 @@ Switch avviene quando (PUSH + PULL) > (ANXIETY + HABIT).
 | `01_VOC_Research/voc-*.html` | Swipe VOC navigabile con i verbatim (da `18`) | Sempre |
 | `01_VOC_Research/personas-*.html` | Persona stack con confidence check e allocazione % (da `63`) | Sempre |
 | `intermediate/persona_stack.md` | Versione testuale delle persona per strategia, concept e copy | Sempre |
+| `intermediate/keyword_demand.md` | Domanda di ricerca: volumi, correlate, intento, CPC, concorrenza (da `64`) | Se Ubersuggest disponibile, altrimenti lacuna dichiarata |
 | `01_VOC_Research/foundation-pack-*.html` | Avatar sheet + offer brief + purchase beliefs (da `18` Fase 3) | Se richiesto |
 | `hub.html` | Hub di ricerca a sei schede: monta `market-data.json` + `competitor-data.json` (specifica sotto) | Sempre |
 | `market-data.json` | Output macchina per artifact e hub (schema sotto) | Sempre |
@@ -196,6 +200,7 @@ Output: `01_VOC_Research/hub-*.html` (o `hub.html` nella cartella del run). Veri
 - [ ] Ogni claim ancorato a un verbatim con fonte, o marcato `[EVIDENZA INSUFFICIENTE]`
 - [ ] 4 forze con magnitudo 1-5 **e** verdetto sull'equazione del progresso (non solo la tabella)
 - [ ] 3-5 persona con confidence check e allocazione % che somma a 100
+- [ ] Domanda di ricerca raccolta con `64` (paese, lingua e data dichiarati), o lacuna dichiarata
 - [ ] Hub a schede consegnato con le sei schede previste (Panoramica · Mercato · Competitor · Insight · Comandi · Dati e file) e le sotto-schede di Mercato e Competitor
 - [ ] Nella scheda Insight la **proposta strategica** è separata e marcata come da validare al gate
 - [ ] Scheda **Dati e file** compilata: ogni fonte con il suo limite dichiarato e ogni file con percorso e peso

@@ -36,6 +36,10 @@ Legenda costo: **incluso** = arriva con Claude Code · **a consumo** = paghi per
 | **fal.ai** (`fal-ai-mcp-server`) | Whisper per trascrivere i video dei competitor parola per parola | **a consumo** (centesimi per video) | 52, 20 |
 | **Google Ads** (server ufficiale via `uv`) | Query GAQL sull'account: volumi, termini di ricerca, costi reali | gratis con account Ads | opzionale, valida i volumi degli spazi liberi |
 | **SimilarWeb** | Traffico e canali dei competitor: quanto pesa davvero il paid | freemium | opzionale, SA1 |
+| **Ubersuggest** (connettore ufficiale dell'account Claude) | Volumi, keyword correlate, intento, CPC, concorrenza, keyword dei competitor | secondo il piano Ubersuggest, con limite giornaliero di report | 64 (SA1 + SA2), facoltativo |
+
+**Ubersuggest non va in `.mcp.json`**: si collega dalle impostazioni dei connettori dell'account Claude e non
+richiede chiavi nel progetto. Gli agenti lo usano in sola lettura (`mcp__Ubersuggest__*`).
 
 Le chiavi non stanno mai nel repo: si mettono in `.mcp.json` locale (che è in `.gitignore`) o
 nelle variabili d'ambiente. Parti da `.mcp.json.example`.

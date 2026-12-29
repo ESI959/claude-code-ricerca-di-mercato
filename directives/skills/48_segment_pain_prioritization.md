@@ -1,7 +1,7 @@
 # Segment & Pain Prioritization — Acquisition (chi targettiamo e perché)
 
 **Agente:** ponte insight→strategia, dentro/dopo `33_insight_synthesis`, prima di `32_brand_strategy`.
-**Input:** `01_VOC_Research/` + `intermediate/competitor_review_gap.md` (da `47`) + `intermediate/sa3_financial_framework.md` (se disponibile, per profittabilità) + `context/brand/` + `intermediate/insight.md` **se già esiste** (opzionale — questa skill gira a step 3.5, prima di `33`, e ALIMENTA `33`; non dipende dall'insight finale)
+**Input:** `01_VOC_Research/` + `intermediate/competitor_review_gap.md` (da `47`) + `intermediate/keyword_gap.md` (da `64`, se disponibile) + `intermediate/sa3_financial_framework.md` (se disponibile, per profittabilità) + `context/brand/` + `intermediate/insight.md` **se già esiste** (opzionale — questa skill gira a step 3.5, prima di `33`, e ALIMENTA `33`; non dipende dall'insight finale)
 **Output:** `intermediate/segment_pain_matrix.md` → feed a `33` dim 4-5 (Key Segment, Pain) e a `32` (VP per segmento) + targeting delle campagne
 **Origine:** metodo Learnn fase 2-3 (segmentazione per contesto/trigger, prioritizzazione TAM). Distinta da `44_rfm` (retention/clienti esistenti) — qui è **acquisition** (prospect).
 
@@ -94,8 +94,8 @@ Scora ogni segmento candidato sui 3 fattori (1-5) e ordina:
 | [Seg C] | 4 | 2 | 5 | 11 | 3° |
 
 - **Fatturato/Profittabilità** — quanto vale (AOV/LTV, margine; usa i dati economici del brand se disponibili).
-- **Facilità di accesso** — quanto è raggiungibile/targettizzabile a costo sostenibile (canali, intent, audience size addressable).
-- **Crescita / TAM** — quanto è grande e in che direzione va (mercato in crescita > maturo).
+- **Facilità di accesso** — quanto è raggiungibile/targettizzabile a costo sostenibile (canali, intent, audience size addressable). Se c'è `keyword_gap.md`, usa intento, CPC e concorrenza come prova.
+- **Crescita / TAM** — quanto è grande e in che direzione va (mercato in crescita > maturo). I volumi di `64` misurano la domanda **già espressa** in ricerca, non l'intero TAM.
 
 Pareggio o score vicini → l'umano decide (decisione di mercato, GATE 1). Raccomanda **1 segmento prioritario** motivando con i 3 fattori; tieni 1-2 secondari per espansione.
 
@@ -121,6 +121,7 @@ Pareggio o score vicini → l'umano decide (decisione di mercato, GATE 1). Racco
 - **Pain verbatim + fonte** — niente pain inventati o generici.
 - **Il segmento è contesto + trigger, non demografica.** Una demografica senza trigger non è targettizzabile.
 - **Confronta sempre con le alternative** — un pain già risolto bene dai competitor non differenzia, anche se frequente.
+- **Il volume di ricerca non è frequenza del dolore.** I dati di `64` non entrano nel punteggio F×F dello Step 2.
 - **Prioritizza, non accumulare** — un segmento prioritario chiaro batte cinque segmenti tiepidi. Meglio dominare una nicchia che diluirsi.
 - **La scelta finale del segmento è umana** (GATE 1): l'AI scora e raccomanda, l'umano decide.
 
