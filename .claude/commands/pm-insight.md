@@ -10,7 +10,7 @@ Argomenti: $ARGUMENTS
 
 ## Cosa fare
 1. Leggi e segui `directives/skills/33_insight_synthesis.md`.
-2. Input: `intermediate/sa1_competitor_landscape.md` + `intermediate/sa2_market_insights.md` + `01_VOC_Research/` + `context/brand/`.
+2. Input: `intermediate/sa1_competitor_landscape.md` + `intermediate/sa2_market_insights.md` + `01_VOC_Research/` + `intermediate/keyword_gap.md` (da `64`, se c'è) + `context/brand/`.
 3. Sintetizza gli 8 building block, ognuno con fonte citata (quant/qual/macro) e logica strategica.
 4. Chiudi con la PROPOSTA: Value Proposition (Bain), USP, Emotional Reason Why, Rational Reason Why, Trigger Events → azione, offerta core+bonus+garanzie, tone of voice (nemico che manleva + POV).
 5. Output: `intermediate/insight.md` con sezione finale "⚠️ DA VALIDARE DALL'UMANO".

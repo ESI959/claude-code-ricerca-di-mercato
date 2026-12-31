@@ -24,12 +24,12 @@ Agnostico rispetto al brand: il contesto specifico vive in `context/brand/` e `c
 ```
 ORCHESTRATOR (questo file)
 ├── sa1_competitor_analysis   ← ad spy Meta (static + video), ad spy Google Transparency,
-│                               review mining, UGC scraper → white space map
+│                               review mining, UGC scraper, keyword dei competitor → white space map
 └── sa2_market_research       ← VOC research, Jobs-to-be-Done + Forces of Progress,
-                                persona stack psicografico
+                                persona stack psicografico, domanda di ricerca (keyword)
 ```
 
-**Flusso:** SA1 ∥ SA2 (in parallelo, sono indipendenti) → `47` review gap + `48` segment/pain → `33` insight synthesis → **🚦 GATE UMANO** → building block validati.
+**Flusso:** SA1 ∥ SA2 (in parallelo, sono indipendenti) → `64` incrocio keyword → `47` review gap + `48` segment/pain → `33` insight synthesis → **🚦 GATE UMANO** → building block validati.
 
 **Due regole non negoziabili:**
 - **Competitor: mai un solo canale.** Ogni analisi copre **Meta Ad Library** (`19` static + `52` video) **e** **Google Ads Transparency Center** (`62`). Meta mostra cosa spingono in interruzione, Google cosa presidiano in intento. La messaging matrix si tagga per canale (`M`/`G`/`MG`) e si chiude con la sezione META vs GOOGLE.
@@ -50,9 +50,13 @@ I due sub-agent vivono in `.claude/agents/` come subagent nativi. Si invocano vi
 ## Runbook
 
 0. **🚦 Context gate.** Compila `context/brand/business_profile.md` e `context/campaign/brief.md`. Campi critici mancanti → fermati e chiedili. Garbage in, garbage out.
+   - **Verifica le fonti collegate** prima di lanciare gli agenti:
+     - *Ubersuggest*: carica gli strumenti con `ToolSearch`, poi `auth_status` e `user_limits`. SA1 e SA2 lo usano direttamente, caricandolo allo stesso modo. Se un subagente segnala di non averne accesso, raccogli tu con `/pm-keyword raccolta` in `intermediate/ubersuggest_*.md` e passagli il percorso.
+     - *Apify*: vedi TOOLS.md, "Apify quando il token è custodito fuori dalla sessione". Se vale quel caso, **scrivilo nel prompt di SA1**: il subagente non vede questa conversazione.
 1. **Ricerca in parallelo** — SA1 e SA2 nello stesso messaggio:
-   - SA2: `/pm-dati-qualitativi` (VOC → JTBD → Forces of Progress) → `/pm-personas`
-   - SA1: `/pm-competitor-spy` + `/pm-google-spy` (+ `/pm-competitor-spy-video`, `/pm-ugc-analysis`)
+   - SA2: `/pm-dati-qualitativi` (VOC → JTBD → Forces of Progress) → `/pm-personas`, più `/pm-keyword mercato` dopo il VOC
+   - SA1: `/pm-competitor-spy` + `/pm-google-spy` (+ `/pm-competitor-spy-video`, `/pm-ugc-analysis`), più `/pm-keyword competitor` dopo il tiering
+   - Chiusi entrambi: `/pm-keyword incrocio` (nessuna nuova raccolta). Senza Ubersuggest si salta e si dichiara la lacuna.
 2. `/pm-review-gap` — il delta fra recensioni positive e negative dei competitor.
 3. `/pm-segments` — pain matrix (frequency × frustration) e segmenti per contesto + trigger.
 4. `/pm-insight` — sintesi nelle 7 dimensioni → **🚦 GATE**: mostra le decisioni incerte e aspetta l'OK umano.
@@ -71,6 +75,7 @@ I due sub-agent vivono in `.claude/agents/` come subagent nativi. Si invocano vi
 | `/pm-google-spy` | Ad spy Google Transparency: Search/YouTube/Shopping + confronto META vs GOOGLE | 62 / SA1 |
 | `/pm-ugc-analysis` | 25 transcript TikTok virali con vetting | 20 / SA1 |
 | `/pm-review-gap` | Gap di mercato dal delta recensioni positive/negative | 47 / SA1 |
+| `/pm-keyword` | Volumi, intento, CPC, concorrenza; competitor organici, loro keyword e traffico stimato (Ubersuggest) | 64 / SA1 + SA2 |
 | `/pm-segments` | Pain matrix + segmenti per contesto e trigger + prioritizzazione | 48 |
 | `/pm-insight` | Sintesi nelle 7 dimensioni + 🚦 gate umano | 33 |
 | `/pm-data-analysis` | Analisi dati first-party del cliente: track quantitativo + qualitativo | 38 / SA2 |
@@ -90,6 +95,8 @@ Le skill scrivono nella cartella dove Claude Code è aperto (`pwd`).
 01_VOC_Research/     ← VOC (18) + persona stack (63) + hub.html (l'hub di ricerca a schede)
 03_Ad_Spy/           ← swipe file Meta (19, 52) + google/ (62) + _scratch/
 intermediate/        ← output testuali degli agenti: sa1_*, sa2_*, persona_stack,
+                       keyword_demand, keyword_competitor, keyword_gap,
+                       ubersuggest_* (solo riserva),
                        competitor_review_gap, segment_pain_matrix, insight
 dashboard/competitor-ads/  ← dashboard Meta + Google (apri index.html)
 ```
@@ -111,6 +118,7 @@ Regola comune: un HTML si consegna solo dopo averlo aperto nel browser.
 - **Claude Code** installato.
 - **Apify API key** (`/pm-setup-apify`) — serve per ad spy Meta e Google, review mining, UGC scraper. Costo reale: pochi centesimi per run.
 - **fal.ai API key** (`/pm-setup-fal-ai`) — solo per i teardown video (trascrizione).
+- **Connettore Ubersuggest** (nelle impostazioni dell'account Claude, nessuna chiave nel repo) — solo per `/pm-keyword`. Fonte aggiuntiva e facoltativa.
 - `ffmpeg` — solo per i teardown video.
 
 Senza chiavi API girano comunque VOC research, persona stack, segment/pain e insight synthesis (usano solo la ricerca web).

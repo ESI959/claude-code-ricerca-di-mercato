@@ -36,9 +36,35 @@ Legenda costo: **incluso** = arriva con Claude Code · **a consumo** = paghi per
 | **fal.ai** (`fal-ai-mcp-server`) | Whisper per trascrivere i video dei competitor parola per parola | **a consumo** (centesimi per video) | 52, 20 |
 | **Google Ads** (server ufficiale via `uv`) | Query GAQL sull'account: volumi, termini di ricerca, costi reali | gratis con account Ads | opzionale, valida i volumi degli spazi liberi |
 | **SimilarWeb** | Traffico e canali dei competitor: quanto pesa davvero il paid | freemium | opzionale, SA1 |
+| **Ubersuggest** (connettore ufficiale dell'account Claude) | Volumi, keyword correlate, intento, CPC, concorrenza; competitor organici, loro keyword e traffico stimato | secondo il piano Ubersuggest, con limite giornaliero di report | 64 (SA1 + SA2), facoltativo |
+
+**Ubersuggest non va in `.mcp.json`**: si collega dalle impostazioni dei connettori dell'account Claude e non
+richiede chiavi nel progetto. Gli agenti lo usano in sola lettura (`mcp__Ubersuggest__*`).
+
+- **Accesso dai subagenti:** verificato per SA1 e SA2. Gli strumenti sono differiti e vanno caricati con
+  `ToolSearch`. Se un subagente non ci riesce, raccoglie l'orchestratore (`/pm-keyword raccolta`).
+- **Limiti:** volumi, CPC e traffico sono stime; l'intento a volte manca o è dubbio; i dati a pagamento possono
+  contraddirsi fra uno strumento e l'altro e si confrontano sempre con la skill 62 (Apify).
 
 Le chiavi non stanno mai nel repo: si mettono in `.mcp.json` locale (che è in `.gitignore`) o
 nelle variabili d'ambiente. Parti da `.mcp.json.example`.
+
+### Apify quando il token è custodito fuori dalla sessione
+
+Negli ambienti cloud il token può essere salvato come segreto di rete: viene aggiunto alle richieste verso
+`api.apify.com` e la variabile `APIFY_TOKEN` resta vuota. Le skill 19, 20, 47, 52 e 62 però si fermano se è
+vuota. Prima di indirizzare a `/pm-setup-apify`, prova con un segnaposto:
+
+```bash
+export APIFY_TOKEN="${APIFY_TOKEN:-segnaposto}"
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.apify.com/v2/users/me -H "Authorization: Bearer $APIFY_TOKEN"
+```
+
+- `200` → il collegamento funziona: ripeti l'`export` all'inizio di **ogni** comando Bash che chiama Apify, perché
+  le variabili non passano da un comando all'altro. Le skill si usano senza modifiche.
+- `401` → il token manca davvero: `/pm-setup-apify`.
+
+Il segnaposto non è una credenziale. Il token vero non va mai scritto nei file né in chat.
 
 ---
 

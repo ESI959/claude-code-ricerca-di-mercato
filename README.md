@@ -2,7 +2,7 @@
 
 Ricerca di mercato e competitor analysis **agentiche**: dalla voce dei clienti e dalle ads che i competitor stanno realmente pagando, ai building block della comunicazione — mappati, con le fonti, pronti a diventare strategia e creative.
 
-Due sub-agent, undici comandi, zero dipendenze da plugin di terzi.
+Due sub-agent, tredici comandi, zero dipendenze da plugin di terzi.
 
 ---
 
@@ -14,6 +14,7 @@ Due sub-agent, undici comandi, zero dipendenze da plugin di terzi.
 | **Persona stack** — 3-5 persona psicografiche, Cinque F, objection stack, % del budget creativo | `/pm-personas` | `01_VOC_Research/personas-*.html` |
 | **Swipe file competitor** — ads Meta e Google ranked per longevità, con awareness e funnel classificati | `/pm-competitor-spy` + `/pm-google-spy` | `03_Ad_Spy/` + dashboard |
 | **Gap map** — cosa i clienti dei competitor lodano e cosa attaccano | `/pm-review-gap` | `intermediate/competitor_review_gap.md` |
+| **Domanda di ricerca** — volumi, intento, CPC e keyword dei competitor, incrociati con il VOC | `/pm-keyword` | `intermediate/keyword_*.md` |
 | **Pain matrix e segmenti** — frequency × frustration, segmenti per contesto e trigger | `/pm-segments` | `intermediate/segment_pain_matrix.md` |
 | **Insight** — 7 dimensioni con fonte, più le decisioni che richiedono un umano | `/pm-insight` | `intermediate/insight.md` |
 
@@ -36,6 +37,9 @@ Due sub-agent, undici comandi, zero dipendenze da plugin di terzi.
    /pm-dati-qualitativi
    /pm-competitor-spy
    /pm-google-spy
+   /pm-keyword mercato
+   /pm-keyword competitor
+   /pm-keyword incrocio
    /pm-review-gap
    /pm-personas
    /pm-segments
@@ -74,6 +78,7 @@ passi successivi, in `.claude/agents/_template/` c'è lo scheletro con frontmatt
 |---|---|---|
 | Claude Code | tutto | abbonamento Claude |
 | Apify API key | ad spy Meta e Google, review mining, UGC scraper | pochi centesimi per run (~$0.002 per ad) |
+| Connettore Ubersuggest | volumi, intento, CPC e keyword dei competitor | secondo il piano Ubersuggest, opzionale |
 | fal.ai API key | trascrizione dei video competitor | a consumo, opzionale |
 | ffmpeg | frame dei video competitor | gratis, opzionale |
 

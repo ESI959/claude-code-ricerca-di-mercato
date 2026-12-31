@@ -22,7 +22,7 @@ Due cose, in quest'ordine:
 2. La **proposta** che ne discende — Value Proposition, USP, reason why, trigger event, offerta, tone of voice. I building block sono la diagnosi; la proposta è ciò che l'umano valida al GATE 1.
 
 I tre livelli nel nostro sistema:
-- **Quantitativo** → `first_party_quant.md` (da `38_first_party_data_analysis`, dati reali cliente) + benchmark SA2 + storico dell'account + dati economici del brand
+- **Quantitativo** → `first_party_quant.md` (da `38_first_party_data_analysis`, dati reali cliente) + benchmark SA2 + domanda di ricerca (`64_keyword_research`: `keyword_demand.md`, `keyword_gap.md`; stime di terze parti) + storico dell'account + dati economici del brand
 - **Qualitativo** → VOC (`18_voc_research`) + `first_party_qual.md` (da `38`, recensioni/ticket/survey propri) + ad spy (`19_ad_spy`) + UGC (`20_ugc_scraper`) + **gap recensioni competitor (`47_competitor_review_mining`)**
 - **Macro** → ricerca di mercato SA2 + competitor landscape SA1
 - **Pain & segmento** → **`48_segment_pain_prioritization`** (pain matrix frequency×frustration, matrice attributi×pain, segmenti per contesto+trigger, prioritizzazione) — alimenta dim 4 e 5
@@ -72,7 +72,7 @@ Fonte: [...]
 
 ### 8. Trigger point
 **L'evento concreto** che trasforma un pain latente in ricerca attiva. Non uno stato ("è frustrato"), un fatto datato ("ha aperto la terza sede", "il gestionale è andato giù nel weekend di punta", "il socio se n'è andato").
-Dallo switch trigger di SA2 (Fase 1 JTBD) + dai racconti di switch nel corpus VOC. Per ogni trigger: quanto è frequente nel corpus, quanto anticipo dà (settimane/mesi prima dell'acquisto), e **su quale canale è intercettabile** (Meta = interruzione su trigger latente, Google = intento già formato).
+Dallo switch trigger di SA2 (Fase 1 JTBD) + dai racconti di switch nel corpus VOC. Per ogni trigger: quanto è frequente nel corpus, quanto anticipo dà (settimane/mesi prima dell'acquisto), e **su quale canale è intercettabile** (Meta = interruzione su trigger latente, Google = intento già formato; se disponibile, `keyword_gap.md` lo prova con volume e intento).
 È il building block che dice alla strategia *quando* parlare e al copy *con quale apertura*.
 Fonte: [...]
 ```
