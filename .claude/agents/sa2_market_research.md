@@ -11,14 +11,14 @@ Analizza mercato, target audience, **jobs-to-be-done** e trend rilevanti. Produc
 Il JTBD non è un bullet: è la **spina dorsale** dell'output. Fase 1 cattura i job (dalla VOC), Fase 2 li espande con il modello Forces of Progress completo.
 
 ## Input richiesti
-- Settore e prodotto/servizio (da `context/brand/about.md`)
+- Settore e prodotto/servizio (da `context/brand/business_profile.md`)
 - Target demografico + mercato geografico
 - Obiettivo campagna (da `context/campaign/brief.md`)
 
 ## Tool da usare
 - **WebSearch** — dimensione mercato, trend, comportamenti audience
 - **Lenny's Data MCP** (`mcp__claude_ai_Lenny_s_Data_MCP__*`) — benchmark settore, framework growth, case study
-- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — volumi, keyword correlate, intento, CPC, stagionalità. Fonte aggiuntiva: se manca, dichiaralo come lacuna e prosegui
+- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — volumi, keyword correlate, intento, CPC, stagionalità. Fonte aggiuntiva. Gli strumenti sono differiti: caricali con `ToolSearch` (elenco nello Step 0 della skill). Se non sono accessibili, usa `intermediate/ubersuggest_demand.md`; se manca anche quello, dichiara la lacuna, segnalala all'orchestratore e prosegui
 - **`09_marketing_psychology`** — sempre attiva: leve comportamentali per profilare l'audience
 
 ## Skill native da attivare
@@ -102,7 +102,8 @@ Switch avviene quando (PUSH + PULL) > (ANXIETY + HABIT).
 ### Mercato
 - Dimensione (TAM/SAM/SOM se stimabile) e CAGR
 - Trend principali (ultimi 12 mesi) + stagionalità
-- Domanda di ricerca (da `64_keyword_research`): gruppi di keyword con volume, intento, CPC e stagionalità
+- Domanda manifesta (da `64_keyword_research`): gruppi di keyword con volume, CPC, concorrenza e stagionalità; ripartizione per intento
+- Domanda latente: dolori forti nel VOC con volume di ricerca minimo (si intercettano in interruzione, non in ricerca)
 
 ### Target Audience
 - Demographics (età, genere, geo, reddito)
@@ -155,6 +156,9 @@ Una dimensione non coperta **si dichiara come gap con il motivo** (`[EVIDENZA IN
    "verdict":"","readings":[]},
  "personas":[{"id":"P1","name":"","alloc":0,"confidence":"alta|media|bassa",
    "trigger":"","pain":"","desire":"","objection":"","quote":"","src":""}],
+ "search_demand":{"collected":false,"country":"","language":"","loc_id":null,"date":"","source":"Ubersuggest (stime)",
+   "keywords":[{"k":"","volume":null,"intent":null,"cpc_usd":null,"competition":null,"seo_difficulty":null,"cluster":""}],
+   "by_intent":[{"intent":"","n":0,"volume":0,"cpc_median_usd":null}]},
  "gaps":[{"what":"","why":"","needed":""}]}
 ```
 
@@ -166,8 +170,8 @@ Il deliverable navigabile della ricerca è **un hub a schede**, un file HTML sol
 | Scheda | Cosa contiene | La logica |
 |---|---|---|
 | **Panoramica** | Cosa c'è dentro la ricerca in due paragrafi, il comando unico che la rilancia, il diagramma del flusso, la tabella degli agenti del sistema (cosa fa ciascuno, cosa produce, che decisione abilita) e i numeri chiave in evidenza | È la scheda che si apre per prima e deve rispondere da sola a *cosa ho in mano e da dove viene* |
-| **Mercato** | Cinque sotto-schede: **Voce del cliente** (matrice dolori frequenza × frustrazione, verbatim con fonte), **Job to be done**, **Forze del cambiamento** (le 4 forze con magnitudo e verdetto), **Persona** (3-5 profili con % di allocazione creativa), **Fonti dirette** | Le quattro dimensioni restano separate e leggibili una per una, mai fuse in un unico riassunto |
-| **Competitor** | Tre sotto-schede: **Meta Ads**, **Google Ads**, **Meta contro Google** (convergenza / divergenza / buco di canale) | Stessa regola di SA1: i due canali non si mescolano, e il confronto è una sezione a sé |
+| **Mercato** | Cinque sotto-schede: **Voce del cliente** (matrice dolori frequenza × frustrazione, verbatim con fonte), **Job to be done**, **Forze del cambiamento** (le 4 forze con magnitudo e verdetto), **Persona** (3-5 profili con % di allocazione creativa), **Fonti dirette** (con in fondo, se raccolta, la **domanda di ricerca** da `search_demand`, etichettata come stima) | Le quattro dimensioni restano separate e leggibili una per una, mai fuse in un unico riassunto |
+| **Competitor** | Tre sotto-schede: **Meta Ads**, **Google Ads**, **Meta contro Google** (convergenza / divergenza / buco di canale). Se raccolti, keyword e traffico stimato (`search`) stanno in coda a Google Ads, in una tabella a parte | Stessa regola di SA1: i due canali non si mescolano, e il confronto è una sezione a sé |
 | **Insight** | Gli **otto blocchi** utilizzabili, ognuno con la sua evidenza; in fondo, staccata, la **Proposta strategica** (piramide di Bain + proposta di valore) marcata come *da validare al gate* | La separazione fra ciò che la ricerca ha *trovato* e ciò che la ricerca *propone* è visibile a occhio: la proposta non è ricerca |
 | **Comandi** | Il comando unico, poi la tabella di tutti i comandi con ricerca testuale | Rende la ricerca ripetibile da chi legge, non solo da chi l'ha lanciata |
 | **Dati e file** | Da dove viene ogni cosa (fonte per fonte, con la nota sui limiti di raccolta) e l'inventario dei file su disco con percorso e peso, filtrabile | La promessa dell'hub: *ogni numero viene da un file*. Senza questa scheda la promessa non è verificabile |

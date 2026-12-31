@@ -9,7 +9,7 @@ description: Analisi competitor: tiering, messaging matrix, white-space map e co
 Analizza i competitor del brand nel mercato target e chiude con una **conclusione strategica azionabile** (white-space map + differenziatore raccomandato), non solo dati grezzi. Alimenta le fasi a valle di strategia e creatività. Lavora **in parallelo con SA2** — unici due sub-agent davvero indipendenti (I/O-bound).
 
 ## Input richiesti
-- Nome brand e settore (da `context/brand/about.md` + `context/campaign/brief.md`)
+- Nome brand e settore (da `context/brand/business_profile.md` + `context/campaign/brief.md`)
 - Mercato geografico + canali da analizzare (Meta, Google, TikTok)
 - Lista competitor noti (opzionale)
 
@@ -17,7 +17,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 - **WebSearch** — ads attive, messaggi chiave, posizionamento
 - **SimilarWeb MCP** (`mcp__claude_ai_Similarweb__*`) — traffico, canali acquisizione, spend stimato
 - **Google Ads MCP** (`mcp__google-ads__search`) — keyword competitor, volumi, CPC stimati
-- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — keyword organiche e a pagamento dei competitor, volumi, CPC, intento. Fonte aggiuntiva: se manca, dichiaralo come lacuna e prosegui
+- **Ubersuggest** (`mcp__Ubersuggest__*`, connettore dell'account Claude, via `64_keyword_research`) — keyword organiche e a pagamento dei competitor, volumi, CPC, intento, competitor organici e traffico stimato. Fonte aggiuntiva. Gli strumenti sono differiti: caricali con `ToolSearch` (elenco nello Step 0 della skill). Se non sono accessibili, usa `intermediate/ubersuggest_competitor.md`; se manca anche quello, dichiara la lacuna, segnalala all'orchestratore e prosegui
 - **Meta Ad Library** (via `19_ad_spy` static + `52_ad_spy_video` video) — creative, copy e script ads attivi competitor
 - **Google Ads Transparency Center** (via `62_google_ads_spy`) — creative e copy delle ads Search/YouTube/Shopping/Display dei competitor. **Obbligatorio insieme a Meta**: Meta mostra cosa spingono in interruzione, Google cosa presidiano in intento.
 
@@ -40,6 +40,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 ```
 - **Diretto**: stessa categoria, stesso buyer. **Indiretto**: risolve lo stesso job con soluzione diversa. **Aspirazionale**: leader che definisce le aspettative del mercato.
 - Threat score = funzione di spend stimato × longevità ads × overlap audience.
+- **Competitor organici** (da `64`, passo C1): i domini che ricorrono nei risultati di ricerca si propongono come candidati `da confermare`, dopo averne aperto il sito. La formula del threat score non cambia.
 
 ## FASE 2 — Scheda per competitor (top 5-8 per threat)
 
@@ -51,6 +52,7 @@ Analizza i competitor del brand nel mercato target e chiude con una **conclusion
 - Angoli creativi **per canale** — Meta (`19_ad_spy` static + `52_ad_spy_video` script/hook/beat sheet) e Google (`62_google_ads_spy`: headline Search, video YouTube, Shopping) + awareness level presidiati su ciascuno
 - Ad longevity: ads 🏆 PROVEN / 🔥 HOT su **entrambi i canali** (= cosa funziona davvero per loro)
 - Split Meta vs Google: n. ads attive, formato prevalente, offerta esposta. Un competitor assente da un canale è un dato, non un errore.
+- Traffico organico stimato e tendenza (`64_keyword_research`): stima di terze parti, utile solo per confrontare i competitor fra loro
 - Keyword presidiate (`64_keyword_research`): organiche e a pagamento, brand / non-brand, con volume, intento e CPC stimati
 - CTA e offerte ricorrenti
 - Punti di forza percepiti + vulnerabilità
@@ -106,7 +108,7 @@ Matrice angoli/awareness × competitor, **compilata su entrambi i canali**. In o
 | `03_Ad_Spy/google/` | Dataset + creativi Google Transparency (da `62`) | Sempre |
 | `03_Ad_Spy/_scratch/format-*.json` | Format shell ricreabili — **bloccante** per `24_static_ads` | Se Meta girato |
 | `intermediate/competitor_review_gap.md` | GAP MAP recensioni (da `47`) | Se `47` richiesto |
-| `intermediate/keyword_competitor.md` | Keyword organiche e a pagamento dei competitor (da `64`) | Se Ubersuggest disponibile, altrimenti lacuna dichiarata |
+| `intermediate/keyword_competitor.md` | Competitor organici, keyword organiche e a pagamento, traffico stimato (da `64`) | Se Ubersuggest disponibile, altrimenti lacuna dichiarata |
 | `competitor-data.json` | Output macchina per dashboard e artifact (schema sotto) | Sempre |
 | `03_Ad_Spy/dashboard.html` + `dashboard-embedded.html` | Griglia sfogliabile degli annunci con **anteprime incorporate** e lightbox; la versione `-embedded` è quella da pubblicare | Sempre |
 
@@ -126,6 +128,7 @@ Un canale non raccolto **si dichiara come gap con il motivo**, non si omette in 
  "competitors":[{"name":"","domain":"","tier":"","threat":0,
    "meta":{"ads":0,"formats":{},"median_days":0,"max_days":0},
    "google":{"ads":0,"formats":{},"median_days":0,"max_days":0,"geo":{}},
+   "search":{"collected":false,"organic_traffic_est":null,"organic_keywords":null,"paid_keywords":null,"authority":null,"top_keywords":[{"k":"","volume":null,"cpc_usd":null,"intent":null,"position":null,"brand":false}],"note":""},
    "positioning":"","note":""}],
  "messaging_matrix":[{"angle":"","channel":"M|G|MG","who":[],"saturation":"alta|media|bassa","evidence":""}],
  "white_space":[{"space":"","why_free":"","evidence":"","risk":""}],
@@ -194,7 +197,7 @@ Più una **ricerca testuale** che batte su titolo, testo, CTA, piattaforma, inse
 - [ ] Entrambi i canali coperti, o il mancante dichiarato con motivo esplicito
 - [ ] Ogni competitor in tabella ha tier + threat 1-5 **motivato**
 - [ ] Messaging matrix taggata M/G/MG e sezione META vs GOOGLE chiusa
-- [ ] Keyword dei competitor raccolte con `64` e confrontate con `62`, o lacuna dichiarata
+- [ ] Competitor organici, keyword e traffico stimato raccolti con `64` e confrontate con `62`, o lacuna dichiarata
 - [ ] 2-3 white space, ognuno con la prova di *perché* è libero (non "sembra libero")
 - [ ] 1-2 angoli saturi, con chi li presidia e da quanti giorni
 - [ ] Differenziatore raccomandato in **una** frase
